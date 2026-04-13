@@ -1,0 +1,38 @@
+warning: no redis server specified.
+
+[info] Starting dart-services:
+  port: 8081
+  sdkPath: /nix/store/yr51bfwcxci2az4p5j916bpbzg0xp1ab-flutter-3.41.6/bin/cache/dart-sdk
+  redisServerUri: null
+  Cloud Run Environment variables:
+[warning] GEMINI_API_KEY not set; gen-ai features DISABLED
+[info] Starting analysis server (sdk: ../../../../../../../nix/store/yr51bfwcxci2az4p5j916bpbzg0xp1ab-flutter-3.41.6/bin/cache/dart-sdk, args: --client-id=DartPad)
+[info] Listening on port 8081
+[info]     3ms    1k 404 HEAD /
+[info]    89ms    1k 200 POST /api/v3/analyze
+[info]    63ms    2k 200 GET /api/v3/version
+[info]    40ms    1k 200 POST /api/v3/analyze
+[info]   229ms    2k 200 POST /api/v3/compileNewDDC
+[info]    13ms   22k 200 GET /artifacts/ddc_module_loader.js
+[info]   161ms 2501k 200 GET /artifacts/dart_sdk_new.js
+[info]    57ms    1k 200 POST /api/v3/analyze
+[info]     0ms    0k 200 OPTIONS /api/v3/updateCode
+[info]     4ms    0k 200 POST /api/v3/updateCode
+ERROR - 2026-04-13 18:50:38.094684
+Asynchronous error
+Exception: Gemini API key not set
+package:dart_services/src/generative_ai.dart 195:7  GenerativeAI._checkCanAI
+package:dart_services/src/generative_ai.dart 156:5  GenerativeAI.updateCode
+
+[info]     0ms    0k 200 POST /api/v3/updateCode
+ERROR - 2026-04-13 18:50:38.097978
+Asynchronous error
+Exception: Gemini API key not set
+package:dart_services/src/generative_ai.dart 195:7  GenerativeAI._checkCanAI
+package:dart_services/src/generative_ai.dart 156:5  GenerativeAI.updateCode
+
+[info]   862ms    1k 200 POST /api/v3/openInFirebaseStudio
+[info]    21ms    1k 200 POST /api/v3/analyze
+[info]    60ms    1k 200 POST /api/v3/analyze
+[info]   439ms   12k 200 POST /api/v3/compileNewDDC
+[info]   558ms 8755k 200 GET /artifacts/flutter_web_new.js

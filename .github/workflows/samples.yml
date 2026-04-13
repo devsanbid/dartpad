@@ -1,0 +1,33 @@
+name: package:samples
+
+permissions: read-all
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/samples.yml'
+      - 'pkgs/samples/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/samples.yml'
+      - 'pkgs/samples/**'
+  schedule:
+    - cron: '0 0 * * 0' # weekly
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pkgs/samples/
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: dart format --set-exit-if-changed .
+      - run: dart tool/samples.dart --verify
+      - run: flutter build web
+      - run: tool/check_cycles.sh

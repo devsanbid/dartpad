@@ -1,0 +1,103 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter run -t pkgs/dartpad_ui/lib/main.dart -d chrome --web-port 8888 --web-browser-flag --disable-web-security --web-launch-url http://localhost:8888/?channel=localhost
+
+## exception
+
+_TypeError: Null check operator used on a null value
+
+```
+#0      currentPackageConfig (package:flutter_tools/src/dart/package_map.dart:16:56)
+#1      loadDwdsDirectory (package:flutter_tools/src/isolated/web_server_utilities.dart:36:45)
+#2      WebAssetServer.start (package:flutter_tools/src/isolated/web_asset_server.dart:315:39)
+<asynchronous suspension>
+#3      WebDevFS.create (package:flutter_tools/src/isolated/devfs_web.dart:205:22)
+<asynchronous suspension>
+#4      ResidentWebRunner.run.<anonymous closure> (package:flutter_tools/src/isolated/resident_web_runner.dart:328:19)
+<asynchronous suspension>
+#5      asyncGuard.<anonymous closure> (package:flutter_tools/src/base/async_guard.dart:108:24)
+<asynchronous suspension>
+```
+
+## flutter doctor
+
+```
+[✓] Flutter (Channel stable, 3.41.6, on NixOS 26.05 (Yarara) 6.19.11-xanmod1, locale en_US.UTF-8) [21ms]
+    • Flutter version 3.41.6 on channel stable at /nix/store/yr51bfwcxci2az4p5j916bpbzg0xp1ab-flutter-3.41.6
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision nixpkgs000 (unknown), 1970-01-01 00:00:00
+    • Engine revision 425cfb54d0
+    • Dart version 3.11.4
+    • DevTools version 2.54.2
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[✓] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [890ms]
+    • Android SDK at /nix/store/nan9s0qbvzk3rbkwa1x2c8ggl5nj0gb6-androidsdk/libexec/android-sdk
+    • Emulator version 35.1.4.0 (build_id 11672324) (CL:N/A)
+    • Platform android-36, build-tools 36.1.0
+    • ANDROID_HOME = /nix/store/nan9s0qbvzk3rbkwa1x2c8ggl5nj0gb6-androidsdk/libexec/android-sdk
+    • ANDROID_SDK_ROOT = /nix/store/nan9s0qbvzk3rbkwa1x2c8ggl5nj0gb6-androidsdk/libexec/android-sdk
+    • Java binary at: /nix/store/mma678kpby5rb37a6kcxxh3w6j9la0pl-android-studio-unwrapped-2025.3.2.6/jbr/bin/java
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 21.0.9+-14787801-b1163.94)
+    • All Android licenses accepted.
+
+[✓] Chrome - develop for the web [8ms]
+    • Chrome at google-chrome
+
+[✓] Linux toolchain - develop for Linux desktop [399ms]
+    • clang version 21.1.8
+    • cmake version 4.1.2
+    • ninja version 1.13.2
+    • pkg-config version 0.29.2
+    • OpenGL core renderer: NVIDIA GeForce RTX 4070 Laptop GPU/PCIe/SSE2
+    • OpenGL core version: 4.6.0 NVIDIA 595.58.03
+    • OpenGL core shading language version: 4.60 NVIDIA
+    • OpenGL ES renderer: NVIDIA GeForce RTX 4070 Laptop GPU/PCIe/SSE2
+    • OpenGL ES version: OpenGL ES 3.2 NVIDIA 595.58.03
+    • OpenGL ES shading language version: OpenGL ES GLSL ES 3.20
+    • GL_EXT_framebuffer_blit: yes
+    • GL_EXT_texture_format_BGRA8888: yes
+
+[✓] Connected device (2 available) [33ms]
+    • Linux (desktop) • linux  • linux-x64      • NixOS 26.05 (Yarara) 6.19.11-xanmod1
+    • Chrome (web)    • chrome • web-javascript • Google Chrome 147.0.7727.55
+
+[☠] Network resources (the doctor check crashed)
+    ✗ Due to an error, the doctor check did not complete. If the error message below is not helpful, please let us know about this issue at https://github.com/flutter/flutter/issues.
+    ✗ TlsException: Failed to find root cert file (OS Error)
+    • #0      _SecurityContext._trustBuiltinRoots (dart:io-patch/secure_socket_patch.dart:300:37)
+      #1      new _SecurityContext (dart:io-patch/secure_socket_patch.dart:224:7)
+      #2      _SecurityContext.defaultContext (dart:io-patch/secure_socket_patch.dart:247:49)
+      #3      _SecurityContext.defaultContext (dart:io-patch/secure_socket_patch.dart)
+      #4      SecurityContext.defaultContext (dart:io-patch/secure_socket_patch.dart:210:29)
+      #5      _RawSecureSocket.connect (dart:io/secure_socket.dart:624:34)
+      #6      RawSecureSocket.secure (dart:io/secure_socket.dart:413:29)
+      #7      RawSecureSocket.startConnect.<anonymous closure>.<anonymous closure> (dart:io/secure_socket.dart:338:16)
+      #8      _rootRunUnary (dart:async/zone_root.dart:48:47)
+      #9      _CustomZone.runUnary (dart:async/zone.dart:733:19)
+      <asynchronous suspension>
+      #10     SecureSocket.startConnect.<anonymous closure>.<anonymous closure> (dart:io/secure_socket.dart:94:9)
+      <asynchronous suspension>
+      #11     _ConnectionTarget.connect.<anonymous closure>.<anonymous closure> (dart:_http/http_impl.dart:2711:11)
+      <asynchronous suspension>
+      #12     _HttpClient._openUrl.<anonymous closure> (dart:_http/http_impl.dart:3029:7)
+      <asynchronous suspension>
+      #13     HttpHostValidator._checkHostAvailability (package:flutter_tools/src/http_host_validator.dart:53:37)
+      <asynchronous suspension>
+      #14     Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+      <asynchronous suspension>
+      #15     HttpHostValidator.validateImpl (package:flutter_tools/src/http_host_validator.dart:126:7)
+      <asynchronous suspension>
+      #16     DoctorValidator.validate (package:flutter_tools/src/doctor_validator.dart:58:37)
+      <asynchronous suspension>
+      #17     Future.any.onValue (dart:async/future.dart:637:5)
+      <asynchronous suspension>
+
+
+! Doctor found issues in 1 category.
+```
